@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swim 3 Diamonds | Private heated indoor pool in Portland, Oregon</title>
+<meta name="description" content="Rent a private indoor pool in NE Portland, kept at 90 to 92 degrees all year. Room for up to 60 guests, party tables, floats and games. From $60 an hour.">
+<meta name="theme-color" content="#0a2a5e">
+<link rel="preconnect" href="https://swimply.imgix.net">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Figtree:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --navy:#0a2a5e;      /* waterline tile */
+  --water:#0b6fa4;     /* deep water */
+  --wall:#1598dc;      /* painted wall */
+  --stone:#e2c79b;     /* pool coping */
+  --stone-dk:#b8976a;
+  --light:#eff8fc;     /* window light */
+  --ball:#ffcb1f;      /* beach ball yellow */
+  --ink:#10284a;
+  --soft:#46607f;
+  --pad:clamp(20px,5vw,80px);
+  --max:1320px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.6 Figtree,"Segoe UI",sans-serif;color:var(--ink);background:var(--light);overflow-x:hidden}
+img{display:block;width:100%;height:auto;background:#9fd0e6}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+h1,h2,h3,.brand,.big{font-family:Anybody,Figtree,sans-serif;font-stretch:115%;font-weight:800;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.2vw,3.5rem)}
+h3{font-size:1.3rem;line-height:1.15;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--ball);outline-offset:3px;border-radius:6px}
+.lightbg :focus-visible{outline-color:var(--navy)}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:10px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:54px;padding:.7em 1.5em;border-radius:14px;background:var(--ball);color:var(--navy);font-weight:700;text-decoration:none;line-height:1.2;box-shadow:0 5px 0 #c99400;transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s}
+.btn:hover{background:#ffd84f;transform:translateY(-2px);box-shadow:0 7px 0 #c99400}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #c99400}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:40;color:#fff;transition:background .3s,box-shadow .3s}
+.top.solid,.top.open{background:var(--navy);box-shadow:0 6px 24px rgba(5,20,50,.28)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.brand{font-size:1.2rem;text-decoration:none;display:flex;gap:.55em;align-items:center;margin-right:auto;white-space:nowrap}
+.brand i{color:var(--ball)}
+.links{display:flex;gap:26px}
+.links a{text-decoration:none;font-weight:600;padding:8px 0;background:linear-gradient(var(--ball),var(--ball)) 0 100%/0 3px no-repeat;transition:background-size .25s var(--ease)}
+.links a:hover{background-size:100% 3px}
+.top .btn{min-height:44px;padding:.5em 1.1em;box-shadow:none}
+.burger{display:none;width:46px;height:46px;font-size:1.35rem;border-radius:12px;background:var(--navy);color:#fff}
+
+/* hero: far wall, water, stone edge */
+.hero{position:relative;height:min(100svh,62vw + 160px);min-height:640px;max-height:1050px;color:#fff;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 100%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(6,24,58,.72),rgba(6,24,58,0) 24%),linear-gradient(rgba(4,42,84,0) 34%,rgba(4,42,84,.66) 58%,rgba(4,42,84,.6) 88%,rgba(4,42,84,0) 93%)}
+.hero .wrap{height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:22px}
+.hero h1{font-size:clamp(2.3rem,5.9vw,5.4rem);max-width:15ch;text-shadow:0 2px 24px rgba(3,30,66,.45)}
+.hero p.lead{font-size:clamp(1.05rem,1.5vw,1.3rem);max-width:50ch;margin:16px 0 26px;font-weight:500;text-shadow:0 1px 12px rgba(3,30,66,.7)}
+.kerb{position:relative;display:grid;grid-template-columns:repeat(3,1fr) auto;align-items:center;gap:0 38px;background:#fff;color:var(--ink);border-radius:18px;padding:16px 18px;box-shadow:0 18px 12px -10px rgba(50,28,6,.62);animation:settle .8s .15s var(--ease) both}
+.kerb div{line-height:1.3}
+.kerb b{display:block;font-size:1.22rem;font-weight:700}
+.kerb b i{color:#d99a00;font-size:.9em}
+.kerb span{color:var(--soft);font-size:.96rem}
+.kerb .btn{justify-self:end}
+.hero .wrap{align-items:center;text-align:center}
+.hero .kerb{width:min(100%,940px)}
+@media (min-width:1021px){
+  .hero .wrap{padding-top:clamp(170px,22vh,230px)}
+  .hero h1{margin-top:auto}
+  .hero p.lead{margin-bottom:auto}
+  .hero::before{background:linear-gradient(rgba(6,24,58,.72),rgba(6,24,58,0) 24%),radial-gradient(58% 48% at 50% 58%,rgba(4,42,84,.72),rgba(4,42,84,.42) 60%,rgba(4,42,84,0))}
+  .kerb div{padding-block:4px}
+}
+@keyframes settle{from{transform:translateY(-46px);opacity:0}}
+
+/* the water */
+.pool{padding-block:clamp(72px,10vw,140px)}
+.pool .wrap{display:grid;grid-template-columns:repeat(12,1fr);align-items:center}
+.pool .pic{grid-area:1/1/2/9;margin-left:calc(-1*max(var(--pad),(100vw - var(--max))/2 + var(--pad)));overflow:hidden;border-radius:0 28px 28px 0}
+.pool .pic img{aspect-ratio:4/3;object-fit:cover}
+.pool .card{grid-area:1/8/2/13;z-index:1;background:#fff;border-radius:24px;padding:clamp(24px,3vw,44px);box-shadow:0 30px 60px -24px rgba(8,45,90,.45)}
+.pool .card h2{font-size:clamp(1.7rem,2.9vw,2.5rem)}
+.pool .card>p{margin:16px 0 22px;color:var(--soft)}
+.specs{display:grid;gap:0}
+.specs div{display:grid;grid-template-columns:34px 1fr auto;align-items:baseline;padding:13px 0;border-top:1px solid #d3e5ee}
+.specs i{color:var(--wall)}
+.specs dd{font-weight:700;text-align:right}
+
+/* stand here */
+.stand{background:var(--navy);color:#fff;padding-top:clamp(64px,8vw,110px)}
+.stand .head{display:flex;justify-content:space-between;align-items:end;gap:20px 60px;flex-wrap:wrap;margin-bottom:36px}
+.stand .head p{max-width:40ch;color:#c9e2f5}
+.stage{position:relative;height:min(78vh,60vw);min-height:480px;overflow:hidden;isolation:isolate}
+.view{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+.view.on{opacity:1;visibility:visible;transition:opacity .6s}
+.view img{height:100%;object-fit:cover;object-position:50% 70%;transform:scale(1.05);transition:transform 1.4s var(--ease)}
+.view.on img{transform:none}
+.view::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(5,22,54,.88))}
+.view figcaption{position:absolute;z-index:1;left:max(var(--pad),(100vw - var(--max))/2 + var(--pad));right:var(--pad);bottom:78px;max-width:480px}
+.view h3{font-size:clamp(1.4rem,2.6vw,2.1rem);margin-bottom:8px}
+.ledge{position:relative;z-index:2;background:repeating-linear-gradient(90deg,transparent 0 238px,rgba(110,78,38,.42) 238px 240px),linear-gradient(#efd9b3,var(--stone) 30%,#d3b485);border-bottom:14px solid var(--stone-dk)}
+.spots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;transform:translateY(-34px)}
+.spot{display:flex;align-items:center;gap:14px;min-height:76px;padding:14px 20px;border-radius:16px;background:#fff;color:var(--ink);font-weight:700;text-align:left;box-shadow:0 14px 14px -10px rgba(60,34,8,.6);transition:transform .25s var(--ease),background .2s,box-shadow .25s}
+.spot i{font-size:1.3rem;color:var(--water);width:1.4em;text-align:center}
+.spot:hover{transform:translateY(-6px);box-shadow:0 24px 20px -14px rgba(60,34,8,.5)}
+.spot[aria-pressed=true]{background:var(--ball);color:var(--navy)}
+.spot[aria-pressed=true] i{color:var(--navy)}
+
+/* party */
+.party{padding-block:clamp(72px,10vw,140px)}
+.party .wrap{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,4vw,64px);align-items:end}
+.party .day{border-radius:28px;overflow:hidden}
+.party .day img{aspect-ratio:5/4;object-fit:cover}
+.party h2{font-size:clamp(1.9rem,3.3vw,2.9rem)}
+@media (min-width:821px){.party .wrap{align-items:stretch}.party .day{position:relative}.party .day img{position:absolute;inset:0;height:100%;aspect-ratio:auto}}
+.party .txt p{margin-top:16px;color:var(--soft);max-width:46ch}
+.party .night{margin-top:32px}
+.party .night div{border-radius:20px;overflow:hidden}
+.party figcaption{font-size:.95rem;color:var(--soft);margin-top:10px}
+.zoom{overflow:hidden}.zoom img{transition:transform .8s var(--ease)}.zoom:hover img{transform:scale(1.035)}
+
+/* included */
+.inc{background:#d5edf8;padding-block:clamp(64px,8vw,110px)}
+.inc h2{max-width:18ch}
+.kit{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:40px 0 44px;align-items:start}
+.kit figure{transition:transform .35s var(--ease)}
+.kit figure:hover{transform:translateY(-6px)}
+.kit img{border-radius:20px;aspect-ratio:4/5;object-fit:cover}
+.kit figcaption{padding-top:14px;line-height:1.45;color:#34506f}
+.kit h3{color:var(--ink);margin-bottom:4px}
+.also{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:14px 34px;font-weight:600}
+.also i{color:var(--water);width:1.5em}
+
+/* gallery */
+.gal{padding-block:clamp(72px,9vw,120px)}
+.gal .wrap>p{margin:12px 0 34px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.shot{padding:0;overflow:hidden;border-radius:14px;aspect-ratio:4/3;min-width:0}
+.shot img{height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.shot:hover img{transform:scale(1.06)}
+.b1,.b2,.b3{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;border-radius:22px}
+.b1{grid-area:1/1/3/3}.b2{grid-area:3/3/5/5}.b3{grid-area:5/1/7/3}
+
+/* guests */
+.guests{background:var(--water);color:#fff;padding-block:clamp(72px,9vw,120px)}
+.guests .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(32px,6vw,96px);align-items:center}
+.guests blockquote p{font-family:Anybody,sans-serif;font-stretch:115%;font-weight:800;font-size:clamp(2.1rem,4.8vw,4.1rem);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+.guests footer{margin-top:18px;font-weight:600}
+.score{margin-top:34px;display:flex;align-items:center;gap:14px;font-weight:600}
+.score i{color:var(--ball)}
+.guests h2{font-size:1.45rem;margin-bottom:10px}
+.said{list-style:none;padding:0}
+.said li{padding:16px 0;border-top:1px solid rgba(255,255,255,.35)}
+.said b{display:block}
+
+/* host */
+.host{padding-block:clamp(64px,8vw,104px)}
+.host .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,56px);align-items:center;max-width:1040px}
+.host img{width:clamp(130px,18vw,220px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid #fff;box-shadow:0 18px 34px -16px rgba(8,45,90,.5)}
+.host h2{font-size:clamp(1.7rem,3vw,2.5rem)}
+.host p{margin-top:12px;color:var(--soft);max-width:60ch}
+.host ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:16px;font-weight:600}
+.host li i{color:var(--water);margin-right:.5em}
+
+/* good to know */
+.know{padding-bottom:clamp(72px,9vw,120px)}
+.know .wrap{max-width:1040px}
+.know h2{font-size:clamp(1.7rem,3vw,2.5rem);margin-bottom:22px}
+details{border-top:1px solid #bcd8e6}
+details:last-child{border-bottom:1px solid #bcd8e6}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:36px 1fr 24px;align-items:center;min-height:66px;padding:12px 0;font-weight:700;font-size:1.12rem;transition:color .2s}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--water)}
+summary>i:first-child{color:var(--water)}
+summary .fa-plus{transition:transform .3s var(--ease);justify-self:center}
+details[open] .fa-plus{transform:rotate(45deg)}
+details p{padding:0 36px 22px;max-width:74ch;color:var(--soft)}
+
+/* price planner */
+.book{position:relative;z-index:3;background:linear-gradient(var(--wall),var(--water) 70%);padding-top:clamp(72px,9vw,120px);color:#fff}
+.book h2{max-width:16ch}
+.book .intro{margin:14px 0 36px;max-width:54ch;font-weight:500}
+.desk{position:relative;z-index:2;display:grid;grid-template-columns:1.35fr 1fr;background:#fff;color:var(--ink);border-radius:26px;overflow:hidden;margin-bottom:-46px;box-shadow:0 26px 22px -16px rgba(50,28,6,.6)}
+.ctrl{padding:clamp(22px,3.2vw,44px);display:grid;gap:26px}
+fieldset{border:0;padding:0;min-width:0}
+legend,.lab{font-weight:700;padding:0;margin-bottom:10px;display:block}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg label,.ext label{position:relative;display:block;cursor:pointer}
+.seg input,.ext input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.seg span{display:block;padding:13px 16px;border-radius:14px;border:2px solid #c2dbe8;line-height:1.35;transition:border-color .2s,background .2s}
+.seg b{display:block}
+.seg label:hover span,.ext label:hover span{border-color:var(--wall)}
+.seg input:checked+span,.ext input:checked+span{border-color:var(--water);background:#e2f3fb}
+input:focus-visible+span{outline:3px solid var(--navy);outline-offset:2px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.stepper{display:grid;grid-template-columns:50px 1fr 50px;align-items:center;border:2px solid #c2dbe8;border-radius:14px;overflow:hidden}
+.stepper button{height:50px;color:var(--water);transition:background .2s}
+.stepper button:hover:not(:disabled){background:#e2f3fb}
+.stepper button:disabled{color:#a9bccb;cursor:not-allowed}
+.stepper button:focus-visible{outline-offset:-4px}
+.stepper output{text-align:center;font-weight:700;font-size:1.15rem}
+.ext{display:grid;gap:10px}
+.ext span{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:4px;padding:12px 16px;border-radius:14px;border:2px solid #c2dbe8;transition:border-color .2s,background .2s}
+.ext span>i{color:var(--water)}
+.bill{background:var(--navy);color:#fff;padding:clamp(22px,3.2vw,44px);display:flex;flex-direction:column}
+.bill h3{margin-bottom:14px}
+.bill ul{list-style:none;padding:0}
+.bill li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.tot{margin-top:auto;padding-top:26px}
+.tot .big{font-size:clamp(3rem,5.5vw,4.4rem);font-variant-numeric:tabular-nums}
+.tot p{color:#c9e2f5;margin:6px 0 20px}
+.bill .btn{width:100%}
+.bill small{display:block;margin-top:18px;color:#c9e2f5;font-size:.92rem;line-height:1.5}
+
+/* footer */
+.foot{padding:92px 0 30px;color:#3b2410;border:0;background:repeating-linear-gradient(90deg,transparent 0 238px,rgba(110,78,38,.42) 238px 240px) 0 0/100% 62px no-repeat,linear-gradient(var(--stone-dk),var(--stone-dk)) 0 62px/100% 4px no-repeat,linear-gradient(#efd9b3,var(--stone))}
+.foot .cols{display:flex;flex-wrap:wrap;gap:24px 60px;align-items:center;justify-content:space-between}
+.foot .brand i{color:var(--navy)}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 24px}
+.foot nav a{font-weight:600;padding:8px 0;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:transparent;transition:text-decoration-color .2s}
+.foot nav a:hover{text-decoration-color:currentColor}
+.foot .rights{text-align:center;margin-top:34px;padding-top:22px;border-top:1px solid rgba(80,50,20,.35);font-size:.95rem}
+
+/* mobile booking bar */
+.mbar{display:none}
+
+/* lightbox */
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:rgba(5,18,44,.96);color:#fff}
+dialog[open]{display:grid;grid-template-rows:64px 1fr auto;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:0 20px}
+.lb-top button,.nav{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:1.1rem;transition:background .2s}
+.lb-top button:hover,.nav:hover{background:var(--water)}
+.lb-main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:0 20px;min-height:0}
+.lb-main img{width:100%;height:100%;min-height:0;max-height:calc(100dvh - 140px);object-fit:contain;background:none}
+#lbCap{text-align:center;padding:16px 20px 24px}
+
+.rise{opacity:0;transform:translateY(26px)}
+.rise.in{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+
+@media (max-width:1020px){
+  .burger{display:grid;place-items:center}
+  .top .btn{display:none}
+  .links{position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--navy);padding:4px var(--pad) 26px;visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .22s,transform .22s,visibility 0s .22s;box-shadow:0 20px 30px rgba(5,20,50,.3)}
+  .open .links{visibility:visible;opacity:1;transform:none;transition:opacity .22s,transform .22s}
+  .links a{padding:15px 0;font-size:1.12rem;border-bottom:1px solid rgba(255,255,255,.18);background:none}
+  .kerb{grid-template-columns:repeat(3,1fr);gap:16px;padding:18px}
+  .kerb .btn{grid-column:1/-1;justify-self:stretch}
+  .hero{height:100svh}
+  .spots{grid-template-columns:1fr 1fr;gap:12px}
+  .kit{grid-template-columns:1fr 1fr}
+  .desk{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .pool{padding-top:56px}
+  .pool .wrap,.party .wrap,.guests .wrap{display:block}
+  .pool .pic{margin-inline:0;border-radius:22px}
+  .pool .card{margin:-44px 12px 0;position:relative}
+  .party .txt{margin-top:28px}
+  .guests aside{margin-top:44px}
+}
+@media (max-width:700px){
+  .foot{padding-bottom:28px}
+  .hero{min-height:600px}
+  .hero>img{object-position:50% 100%}
+  .hero p.lead{margin:12px 0 18px}
+  .hero .wrap{padding-bottom:16px}
+  .kerb{gap:14px 10px;padding:14px;align-items:start}
+  .bill .btn{padding-inline:12px}
+  .kerb b{font-size:1.05rem}.kerb span{font-size:.85rem;display:block;line-height:1.25;text-wrap:balance}
+  .stage{height:118vw;max-height:640px;min-height:430px}
+  .view figcaption{bottom:60px}
+  .spot{min-height:62px;padding:10px 14px;gap:10px;font-size:1rem}
+  .spots{padding-bottom:0;transform:translateY(-28px)}
+  .grid{grid-template-columns:1fr 1fr;gap:8px}
+  .b1,.b2,.b3{grid-area:auto/span 2;aspect-ratio:4/3}
+  .kit{gap:24px 14px}
+  .host .wrap{grid-template-columns:1fr}
+  details p{padding-inline:36px 0}
+  .steps{gap:12px}
+  .stepper{grid-template-columns:44px 1fr 44px}
+  .lb-main{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;justify-items:center}
+  .lb-main img{grid-column:1/-1;grid-row:1;max-height:calc(100dvh - 230px)}
+  .mbar{position:fixed;inset:auto 0 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;padding:11px var(--pad) calc(11px + env(safe-area-inset-bottom));box-shadow:0 -8px 26px rgba(8,45,90,.22);transition:transform .3s var(--ease),visibility .3s}
+  .mbar b,.mbar span{display:block;white-space:nowrap;line-height:1.3}.mbar b{font-size:clamp(.95rem,4.3vw,1.06rem)}.mbar span{font-size:.88rem;color:var(--soft)}
+  .mbar .btn{min-height:48px;box-shadow:none;padding:.5em clamp(12px,4.4vw,20px);white-space:nowrap;flex:none;font-size:clamp(.95rem,4.3vw,1.06rem)}
+  .mbar.hide{transform:translateY(110%);visibility:hidden}
+}
+@media (max-width:400px){.seg{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .rise{opacity:1;transform:none}
+}
+</style>
+<noscript><style>.rise{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#main"><i class="fa-solid fa-gem" aria-hidden="true"></i>Swim 3 Diamonds</a>
+    <nav class="links" id="menu" aria-label="Main">
+      <a href="#pool">The pool</a>
+      <a href="#parties">Parties</a>
+      <a href="#photos">Photos</a>
+      <a href="#guests">Guests</a>
+      <a href="#know">Good to know</a>
+      <a href="#book">Prices</a>
+    </nav>
+    <a class="btn" href="#book">Plan your swim</a>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <img src="https://swimply.imgix.net/thumbnails/1773622014731-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622014731-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622014731-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622014731-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622014731-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w, https://swimply.imgix.net/thumbnails/1773622014731-image.jpg?auto=format&amp;fit=max&amp;w=2600&amp;q=72 2600w" sizes="(max-aspect-ratio:4/3) 134vh, 100vw" width="1200" height="900" alt="Private indoor pool with blue walls, timber beams and party tables, seen from the stone pool edge" referrerpolicy="no-referrer" fetchpriority="high" decoding="async">
+  <div class="wrap">
+    <h1>Your own indoor pool, warm all year</h1>
+    <p class="lead">A private poolhouse in NE Portland with water at 90 to 92 degrees. Bring the birthday crew, or just the two of you.</p>
+    <div class="kerb">
+      <div><b>From $60</b><span>an hour, Mon to Thu</span></div>
+      <div><b>Up to 60</b><span>guests, all ages</span></div>
+      <div><b><i class="fa-solid fa-star" aria-hidden="true"></i> 4.9</b><span>from 973 reviews</span></div>
+      <a class="btn" href="#book"><i class="fa-solid fa-calculator" aria-hidden="true"></i>Plan your swim</a>
+    </div>
+  </div>
+</section>
+
+<section class="pool lightbg" id="pool">
+  <div class="wrap">
+    <div class="pic zoom"><img src="https://swimply.imgix.net/thumbnails/1773622041843-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622041843-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622041843-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622041843-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622041843-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:820px) 100vw, 66vw" width="1200" height="900" alt="Still water reflecting the tall windows, with a blue dolphin float at the edge" referrerpolicy="no-referrer" loading="lazy" decoding="async"></div>
+    <div class="card rise">
+      <h2>Bath warm, whatever the weather</h2>
+      <p>The air is climate controlled too, so stepping out feels as good as getting in. Windows face west for the afternoon sun.</p>
+      <dl class="specs">
+        <div><i class="fa-solid fa-temperature-half" aria-hidden="true"></i><dt>Water</dt><dd>90 to 92°F</dd></div>
+        <div><i class="fa-solid fa-ruler-combined" aria-hidden="true"></i><dt>Size</dt><dd>16 by 38 ft</dd></div>
+        <div><i class="fa-solid fa-water" aria-hidden="true"></i><dt>Depth</dt><dd>3.8 to 8 ft</dd></div>
+        <div><i class="fa-solid fa-droplet" aria-hidden="true"></i><dt>Type</dt><dd>Chlorine, indoor</dd></div>
+        <div><i class="fa-solid fa-lock" aria-hidden="true"></i><dt>Privacy</dt><dd>Only your group</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="stand" aria-labelledby="standh">
+  <div class="wrap head">
+    <h2 id="standh">Stand here and look around</h2>
+    <p>Choose a spot on the pool edge to see the poolhouse from there.</p>
+  </div>
+  <div class="stage" id="stage" aria-live="polite">
+      <figure class="view on" id="view0"><img src="https://swimply.imgix.net/thumbnails/1773622014948-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622014948-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622014948-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622014948-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622014948-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="100vw" width="1200" height="900" alt="Pool edge at the Swim 3 Diamonds poolhouse" referrerpolicy="no-referrer" loading="lazy" decoding="async"><figcaption><h3>The full 38 feet in front of you</h3><p>High windows run down the left side and bring in the afternoon sun. The volleyball net waits at the far end.</p></figcaption></figure>
+      <figure class="view" id="view1" aria-hidden="true"><img src="https://swimply.imgix.net/thumbnails/1773622025723-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622025723-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622025723-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622025723-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622025723-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="100vw" width="1200" height="900" alt="Party tables at the Swim 3 Diamonds poolhouse" referrerpolicy="no-referrer" loading="lazy" decoding="async"><figcaption><h3>Cake here, swimmers there</h3><p>The tables sit under cover right beside the pool, so nobody misses the fun while they eat.</p></figcaption></figure>
+      <figure class="view" id="view2" aria-hidden="true"><img src="https://swimply.imgix.net/thumbnails/1773622018701-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622018701-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622018701-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622018701-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622018701-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="100vw" width="1200" height="900" alt="Games corner at the Swim 3 Diamonds poolhouse" referrerpolicy="no-referrer" loading="lazy" decoding="async"><figcaption><h3>Foosball for the dry ones</h3><p>A full sized foosball table is free to use, a few steps from the water.</p></figcaption></figure>
+      <figure class="view" id="view3" aria-hidden="true"><img src="https://swimply.imgix.net/thumbnails/1773622040459-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622040459-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622040459-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622040459-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622040459-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="100vw" width="1200" height="900" alt="Float side at the Swim 3 Diamonds poolhouse" referrerpolicy="no-referrer" loading="lazy" decoding="async"><figcaption><h3>Pick a ride</h3><p>Inflatables, balls, dive toys and a floating hoop are already here. You can travel light.</p></figcaption></figure>
+  </div>
+  <div class="ledge lightbg">
+    <div class="wrap">
+      <div class="spots" role="group" aria-label="Places to stand">
+        <button type="button" class="spot" aria-pressed="true" aria-controls="view0"><i class="fa-solid fa-water-ladder" aria-hidden="true"></i><span>Pool edge</span></button>
+        <button type="button" class="spot" aria-pressed="false" aria-controls="view1"><i class="fa-solid fa-cake-candles" aria-hidden="true"></i><span>Party tables</span></button>
+        <button type="button" class="spot" aria-pressed="false" aria-controls="view2"><i class="fa-solid fa-futbol" aria-hidden="true"></i><span>Games corner</span></button>
+        <button type="button" class="spot" aria-pressed="false" aria-controls="view3"><i class="fa-solid fa-life-ring" aria-hidden="true"></i><span>Float side</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="party" id="parties">
+  <div class="wrap">
+    <div class="day zoom"><img src="https://swimply.imgix.net/thumbnails/1773622021993-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622021993-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622021993-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622021993-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622021993-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:820px) 100vw, 58vw" width="1200" height="900" alt="Gold, blue and clear balloons beside the pool, set up for a celebration" referrerpolicy="no-referrer" loading="lazy" decoding="async"></div>
+    <div class="txt rise">
+      <h2>Made for birthdays, good after dark</h2>
+      <p>Tables, chairs and a Bluetooth sound system are ready beside the water. Recent guests arrived to balloons and table covers already set out by the hosts.</p>
+      <figure class="night">
+        <div class="zoom"><img src="https://swimply.imgix.net/thumbnails/1773622042613-image.jpg?auto=format&amp;fit=max&amp;w=640&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622042613-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622042613-image.jpg?auto=format&amp;fit=max&amp;w=640&amp;q=72 640w" sizes="(max-width:820px) 100vw, 40vw" width="640" height="480" alt="Guests floating in the pool at night under purple projected lights" referrerpolicy="no-referrer" loading="lazy" decoding="async"></div>
+        <figcaption>A night float with projected lights. Ask Rick and Diana what they can set up for your date.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="inc">
+  <div class="wrap">
+    <h2>Pack a swimsuit. The rest is here.</h2>
+    <div class="kit">
+      <figure><img src="https://swimply.imgix.net/thumbnails/1773622017504-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622017504-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622017504-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622017504-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622017504-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:1020px) 50vw, 25vw" width="900" height="1200" alt="Floating basketball hoop on blue water" referrerpolicy="no-referrer" loading="lazy" decoding="async"><figcaption><h3>Floating hoop</h3>With balls, dive toys and ride on inflatables.</figcaption></figure>
+      <figure><img src="https://swimply.imgix.net/thumbnails/1773622042466-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622042466-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622042466-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622042466-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622042466-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:1020px) 50vw, 25vw" width="1200" height="900" alt="Pool volleyball net and bright balls" referrerpolicy="no-referrer" loading="lazy" decoding="async"><figcaption><h3>Volleyball net</h3>A proper pool net, ready for teams.</figcaption></figure>
+      <figure><img src="https://swimply.imgix.net/thumbnails/1773622033531-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622033531-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622033531-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622033531-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622033531-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:1020px) 50vw, 25vw" width="1200" height="900" alt="Rack of life jackets and swim toys on a blue wall" referrerpolicy="no-referrer" loading="lazy" decoding="async"><figcaption><h3>Swim vests</h3>A rack by the pool for smaller swimmers.</figcaption></figure>
+      <figure><img src="https://swimply.imgix.net/thumbnails/1773622039813-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622039813-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622039813-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622039813-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622039813-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:1020px) 50vw, 25vw" width="1200" height="900" alt="Bright green bathroom with a glass shower and fresh towels" referrerpolicy="no-referrer" loading="lazy" decoding="async"><figcaption><h3>Private bathroom</h3>With a shower and towels. Cleaned after every guest.</figcaption></figure>
+    </div>
+    <ul class="also">
+      <li><i class="fa-solid fa-futbol" aria-hidden="true"></i>Foosball</li>
+      <li><i class="fa-solid fa-snowflake" aria-hidden="true"></i>Mini fridge</li>
+      <li><i class="fa-solid fa-bottle-water" aria-hidden="true"></i>Bottled water</li>
+      <li><i class="fa-brands fa-bluetooth-b" aria-hidden="true"></i>Bluetooth sound</li>
+      <li><i class="fa-solid fa-wifi" aria-hidden="true"></i>WiFi</li>
+      <li><i class="fa-solid fa-square-parking" aria-hidden="true"></i>Parking for 12 cars</li>
+    </ul>
+  </div>
+</section>
+
+<section class="gal lightbg" id="photos">
+  <div class="wrap">
+    <h2>See the whole poolhouse</h2>
+    <p>Select any photo to view it full size.</p>
+    <div class="grid" id="grid">
+      <button class="shot b1" type="button" aria-label="Open photo: Sunlit pool with a dragon float and window reflections"><img src="https://swimply.imgix.net/thumbnails/23292-cover18795242761666937065.png?auto=format&amp;fit=max&amp;w=1400&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/23292-cover18795242761666937065.png?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/23292-cover18795242761666937065.png?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/23292-cover18795242761666937065.png?auto=format&amp;fit=max&amp;w=1400&amp;q=72 1400w" sizes="(max-width:700px) 100vw, 50vw" width="1400" height="933" alt="Sunlit pool with a dragon float and window reflections" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>
+      <button class="shot " type="button" aria-label="Open photo: Long view of the pool from the stone edge"><img src="https://swimply.imgix.net/thumbnails/1773622019344-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622019344-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622019344-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622019344-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622019344-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:700px) 50vw, 25vw" width="1200" height="900" alt="Long view of the pool from the stone edge" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>
+      <button class="shot " type="button" aria-label="Open photo: Window light falling along the length of the pool"><img src="https://swimply.imgix.net/thumbnails/1773622015053-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622015053-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622015053-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622015053-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622015053-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:700px) 50vw, 25vw" width="1200" height="900" alt="Window light falling along the length of the pool" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>
+      <button class="shot " type="button" aria-label="Open photo: Pool and high windows seen from the covered side"><img src="https://swimply.imgix.net/thumbnails/1773622021531-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622021531-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622021531-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622021531-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622021531-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:700px) 50vw, 25vw" width="1200" height="900" alt="Pool and high windows seen from the covered side" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>
+      <button class="shot " type="button" aria-label="Open photo: Pool corner with a unicorn float and beach ball"><img src="https://swimply.imgix.net/thumbnails/1773622028375-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622028375-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622028375-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622028375-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622028375-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:700px) 50vw, 25vw" width="1200" height="900" alt="Pool corner with a unicorn float and beach ball" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>
+      <button class="shot " type="button" aria-label="Open photo: Unicorn float resting beside the water"><img src="https://swimply.imgix.net/thumbnails/1773622028259-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622028259-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622028259-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622028259-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622028259-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:700px) 50vw, 25vw" width="1200" height="900" alt="Unicorn float resting beside the water" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>
+      <button class="shot " type="button" aria-label="Open photo: Peacock float on the pool deck"><img src="https://swimply.imgix.net/thumbnails/1773622029194-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622029194-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622029194-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622029194-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622029194-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:700px) 50vw, 25vw" width="1200" height="900" alt="Peacock float on the pool deck" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>
+      <button class="shot b2" type="button" aria-label="Open photo: Calm water with the party tables on the far side"><img src="https://swimply.imgix.net/thumbnails/1773622026925-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622026925-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622026925-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622026925-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622026925-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:700px) 100vw, 50vw" width="1200" height="900" alt="Calm water with the party tables on the far side" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>
+      <button class="shot " type="button" aria-label="Open photo: Pool under the sloping timber beams"><img src="https://swimply.imgix.net/thumbnails/1773622029759-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622029759-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622029759-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622029759-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622029759-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:700px) 50vw, 25vw" width="1200" height="900" alt="Pool under the sloping timber beams" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>
+      <button class="shot " type="button" aria-label="Open photo: Beach balls along the window side of the pool"><img src="https://swimply.imgix.net/thumbnails/1773622033948-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622033948-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622033948-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622033948-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622033948-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:700px) 50vw, 25vw" width="1200" height="900" alt="Beach balls along the window side of the pool" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>
+      <button class="shot b3" type="button" aria-label="Open photo: Orca float standing by the pool edge"><img src="https://swimply.imgix.net/thumbnails/1773622035833-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622035833-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622035833-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622035833-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622035833-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:700px) 100vw, 50vw" width="1200" height="900" alt="Orca float standing by the pool edge" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>
+      <button class="shot " type="button" aria-label="Open photo: Winged unicorn float beside the pool"><img src="https://swimply.imgix.net/thumbnails/1773622042021-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622042021-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622042021-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622042021-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622042021-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:700px) 50vw, 25vw" width="1200" height="900" alt="Winged unicorn float beside the pool" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>
+      <button class="shot " type="button" aria-label="Open photo: Beach balls lined up under the windows"><img src="https://swimply.imgix.net/thumbnails/1773622033439-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622033439-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622033439-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622033439-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622033439-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:700px) 50vw, 25vw" width="1200" height="900" alt="Beach balls lined up under the windows" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>
+      <button class="shot " type="button" aria-label="Open photo: Tables dressed in blue and gold for a party"><img src="https://swimply.imgix.net/thumbnails/1773622023147-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622023147-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622023147-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622023147-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622023147-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:700px) 50vw, 25vw" width="1200" height="900" alt="Tables dressed in blue and gold for a party" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>
+      <button class="shot " type="button" aria-label="Open photo: Covered tables with a view of the pool"><img src="https://swimply.imgix.net/thumbnails/1773622024260-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622024260-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622024260-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622024260-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622024260-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:700px) 50vw, 25vw" width="1200" height="900" alt="Covered tables with a view of the pool" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>
+      <button class="shot " type="button" aria-label="Open photo: Balloon centrepiece on a glass table"><img src="https://swimply.imgix.net/thumbnails/1773622024040-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622024040-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622024040-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622024040-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622024040-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:700px) 50vw, 25vw" width="1200" height="900" alt="Balloon centrepiece on a glass table" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>
+      <button class="shot " type="button" aria-label="Open photo: Dotted table cover next to the water"><img src="https://swimply.imgix.net/thumbnails/1773622026163-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622026163-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622026163-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622026163-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622026163-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:700px) 50vw, 25vw" width="1200" height="900" alt="Dotted table cover next to the water" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>
+      <button class="shot " type="button" aria-label="Open photo: Shaded table area beside the pool"><img src="https://swimply.imgix.net/thumbnails/1773622030835-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622030835-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622030835-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622030835-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622030835-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:700px) 50vw, 25vw" width="1200" height="900" alt="Shaded table area beside the pool" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>
+      <button class="shot " type="button" aria-label="Open photo: Foosball table with the pool behind it"><img src="https://swimply.imgix.net/thumbnails/1773622043191-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72" srcset="https://swimply.imgix.net/thumbnails/1773622043191-image.jpg?auto=format&amp;fit=max&amp;w=480&amp;q=72 480w, https://swimply.imgix.net/thumbnails/1773622043191-image.jpg?auto=format&amp;fit=max&amp;w=800&amp;q=72 800w, https://swimply.imgix.net/thumbnails/1773622043191-image.jpg?auto=format&amp;fit=max&amp;w=1200&amp;q=72 1200w, https://swimply.imgix.net/thumbnails/1773622043191-image.jpg?auto=format&amp;fit=max&amp;w=1800&amp;q=72 1800w" sizes="(max-width:700px) 50vw, 25vw" width="1200" height="900" alt="Foosball table with the pool behind it" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>
+    </div>
+  </div>
+</section>
+
+<section class="guests" id="guests">
+  <div class="wrap">
+    <div>
+      <blockquote><p>“Warm water on a cold winter day.”</p><footer>Jay, who came for a date</footer></blockquote>
+      <p class="score"><i class="fa-solid fa-star" aria-hidden="true"></i>4.9 out of 5 from 973 Swimply reviews</p>
+    </div>
+    <aside>
+      <h2>What other guests mentioned</h2>
+      <ul class="said">
+        <li><b>Andrew</b>Had his birthday here and was glad the pool gets properly deep.</li>
+        <li><b>Alexis</b>Threw a 9th birthday and didn't need to bring balloons.</li>
+        <li><b>Tsz Yin</b>Forgot plates and utensils. The host had some to share.</li>
+        <li><b>Alexandra</b>Came for exercise and liked both the water and air temperature.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="host lightbg">
+  <div class="wrap">
+    <img src="https://swimply.imgix.net/thumbnails/1629926222.jpeg?auto=format&amp;fit=max&amp;w=480&amp;q=75" width="240" height="240" alt="Rick and Diana, the hosts" loading="lazy" referrerpolicy="no-referrer">
+    <div>
+      <h2>Rick and Diana will be here to greet you</h2>
+      <p>They have hosted swims in their poolhouse since August 2021. They meet you at check in and help you get set up, then the space is yours.</p>
+      <ul>
+        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Verified host</li>
+        <li><i class="fa-solid fa-comment-dots" aria-hidden="true"></i>Replies within 8 hours</li>
+        <li><i class="fa-solid fa-award" aria-hidden="true"></i>Swimply Choice Award 2025, Portland</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="know lightbg" id="know">
+  <div class="wrap">
+    <h2>Good to know</h2>
+    <details open><summary><i class="fa-solid fa-calendar-xmark" aria-hidden="true"></i>Can I cancel?<i class="fa-solid fa-plus" aria-hidden="true"></i></summary><p>Yes. You get a full refund if you cancel at least 1 day before your booking.</p></details>
+    <details><summary><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Where is it, and can we park?<i class="fa-solid fa-plus" aria-hidden="true"></i></summary><p>The poolhouse is in NE Portland, 8 minutes from PDX airport and 15 minutes from Downtown, close to I‑205 and I‑84. You get the exact address after booking. Up to 12 cars can park on site.</p></details>
+    <details><summary><i class="fa-solid fa-child-reaching" aria-hidden="true"></i>Is it good for young kids?<i class="fa-solid fa-plus" aria-hidden="true"></i></summary><p>Yes, all ages are welcome. The shallowest point is 3.8 ft, so the hosts prefer life jackets on little ones. Anyone who isn't potty trained needs a swim diaper with elastic at the thighs. Choose 1 or 2 strong swimmers in your group to act as lifeguards.</p></details>
+    <details><summary><i class="fa-solid fa-utensils" aria-hidden="true"></i>What can we bring to eat and drink?<i class="fa-solid fa-plus" aria-hidden="true"></i></summary><p>Bring your own food and drinks, and keep them cold in the mini fridge. No glass of any kind and no hard liquor. Weapons are not allowed in the poolhouse.</p></details>
+    <details><summary><i class="fa-solid fa-paw" aria-hidden="true"></i>Can my dog come?<i class="fa-solid fa-plus" aria-hidden="true"></i></summary><p>Pets are welcome poolside, but never in the water.</p></details>
+    <details><summary><i class="fa-solid fa-wheelchair" aria-hidden="true"></i>Is it accessible?<i class="fa-solid fa-plus" aria-hidden="true"></i></summary><p>The hosts describe the space as ADA friendly. Tell them what you need ahead of time and they will help you arrive smoothly.</p></details>
+  </div>
+</section>
+
+<section class="book lightbg" id="book">
+  <div class="wrap">
+    <h2>See your price, then pick a date</h2>
+    <p class="intro">Set your group and hours below. You choose the date and pay safely on Swimply.</p>
+    <form class="desk" id="plan" onsubmit="return false">
+      <div class="ctrl">
+        <fieldset><legend>Which day?</legend>
+          <div class="seg">
+            <label><input type="radio" name="day" value="60" checked><span><b>Mon to Thu</b>$60 an hour</span></label>
+            <label><input type="radio" name="day" value="75"><span><b>Fri to Sun</b>$75 an hour</span></label>
+          </div>
+        </fieldset>
+        <div class="steps">
+          <div><span class="lab" id="lh">Hours</span><div class="stepper" role="group" aria-labelledby="lh" data-k="hours" data-min="2" data-max="12"><button type="button" aria-label="Fewer hours"><i class="fa-solid fa-minus" aria-hidden="true"></i></button><output>2</output><button type="button" aria-label="More hours"><i class="fa-solid fa-plus" aria-hidden="true"></i></button></div></div>
+          <div><span class="lab" id="lg">Guests</span><div class="stepper" role="group" aria-labelledby="lg" data-k="guests" data-min="1" data-max="60"><button type="button" aria-label="Fewer guests"><i class="fa-solid fa-minus" aria-hidden="true"></i></button><output>5</output><button type="button" aria-label="More guests"><i class="fa-solid fa-plus" aria-hidden="true"></i></button></div></div>
+        </div>
+        <fieldset><legend>Anything extra?</legend>
+          <div class="ext">
+            <label><input type="checkbox" value="grill"><span><i class="fa-solid fa-burger" aria-hidden="true"></i>BBQ grill, propane included<b>$35</b></span></label>
+            <label><input type="checkbox" value="fire"><span><i class="fa-solid fa-fire" aria-hidden="true"></i>Fire pit, wood included<b>$35</b></span></label>
+            <label><input type="checkbox" value="heat"><span><i class="fa-solid fa-temperature-arrow-up" aria-hidden="true"></i>Heat the pool to 95°F<b>$50/hr</b></span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="bill">
+        <h3>Your estimate</h3>
+        <ul id="lines"></ul>
+        <div class="tot">
+          <div class="big" id="total" aria-live="polite">$120</div>
+          <p id="per"></p>
+          <a class="btn" href="https://swimply.com/pooldetails/23292" target="_blank" rel="noopener">Choose your date on Swimply<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <small>2 hour minimum. The 95°F upgrade needs 24 hours' notice. Swimply may add fees and shows the final price before you pay.</small>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="ledge foot lightbg">
+  <div class="wrap">
+    <div class="cols">
+      <a class="brand" href="#main"><i class="fa-solid fa-gem" aria-hidden="true"></i>Swim 3 Diamonds</a>
+      <nav aria-label="Footer">
+        <a href="#pool">The pool</a><a href="#parties">Parties</a><a href="#photos">Photos</a><a href="#guests">Guests</a><a href="#know">Good to know</a><a href="#book">Prices</a>
+      </nav>
+      <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> NE Portland, Oregon</span>
+    </div>
+    <p class="rights">© 2026 Swim 3 Diamonds. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="mbar hide" id="mbar"><div><b>From $60 an hour</b><span>Monday to Thursday</span></div><a class="btn" href="#book">Plan your swim</a></div>
+
+<dialog id="lb" aria-label="Photo viewer">
+  <div class="lb-top"><span id="lbN"></span><button type="button" id="lbX" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+  <div class="lb-main">
+    <button class="nav" type="button" id="lbP" aria-label="Previous photo"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+    <img id="lbI" alt="">
+    <button class="nav" type="button" id="lbF" aria-label="Next photo"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+  </div>
+  <p id="lbCap"></p>
+</dialog>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+/* header and menu */
+const top_=$('#top'),burger=$('#burger');
+const menu=o=>{top_.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.firstElementChild.className='fa-solid '+(o?'fa-xmark':'fa-bars')};
+burger.onclick=()=>menu(!top_.classList.contains('open'));
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&top_.classList.contains('open')){menu(false);burger.focus()}});
+document.addEventListener('click',e=>{if(!top_.contains(e.target))menu(false)});
+const onScroll=()=>top_.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* gentle entrance and mobile bar */
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{threshold:.15});
+$$('.rise').forEach(e=>seen.observe(e));
+const away=new Set(),bar=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?away.add(e.target):away.delete(e.target));$('#mbar').classList.toggle('hide',away.size>0)});
+[$('.hero'),$('#book'),$('.foot')].forEach(e=>bar.observe(e));
+
+/* places to stand */
+const spots=$$('.spot'),views=$$('.view');
+spots.forEach((b,i)=>b.onclick=()=>{
+  spots.forEach((s,j)=>s.setAttribute('aria-pressed',i===j));
+  views.forEach((v,j)=>{v.classList.toggle('on',i===j);i===j?v.removeAttribute('aria-hidden'):v.setAttribute('aria-hidden','true')});
+});
+
+/* price */
+const state={hours:2,guests:5},money=n=>'$'+n.toLocaleString('en-US');
+function price(){
+  const rate=+$('input[name=day]:checked').value,h=state.hours,extra=Math.max(0,state.guests-5);
+  const on=k=>$(`.ext input[value=${k}]`).checked;
+  const rows=[[`Pool, ${h} hours at ${money(rate)}`,rate*h]];
+  if(extra)rows.push([`${extra} extra guest${extra>1?'s':''} at $4 an hour`,extra*4*h]);
+  if(on('grill'))rows.push(['BBQ grill',35]);
+  if(on('fire'))rows.push(['Fire pit',35]);
+  if(on('heat'))rows.push([`95°F water, ${h} hours`,50*h]);
+  $('#lines').innerHTML=rows.map(([a,b])=>`<li><span>${a}</span><b>${money(b)}</b></li>`).join('');
+  const t=rows.reduce((s,r)=>s+r[1],0),each=t/state.guests;
+  $('#total').textContent=money(t);
+  $('#per').textContent=state.guests>1?`About ${money(Math.ceil(each))} per person. The first 5 guests are included.`:'The first 5 guests are included.';
+}
+$$('.stepper').forEach(s=>{
+  const [minus,plus]=$$('button',s),out=$('output',s),k=s.dataset.k,lo=+s.dataset.min,hi=+s.dataset.max;
+  const set=v=>{state[k]=Math.min(hi,Math.max(lo,v));out.textContent=state[k];minus.disabled=state[k]===lo;plus.disabled=state[k]===hi;price()};
+  minus.onclick=()=>set(state[k]-1);plus.onclick=()=>set(state[k]+1);set(state[k]);
+});
+$('#plan').addEventListener('change',price);
+
+/* photo viewer */
+const lb=$('#lb'),shots=$$('#grid .shot');let at=0;
+const show=i=>{at=(i+shots.length)%shots.length;const m=$('img',shots[at]);$('#lbI').src=m.src.replace(/w=\d+/,'w=1800');$('#lbI').alt=m.alt;$('#lbCap').textContent=m.alt;$('#lbN').textContent=`${at+1} of ${shots.length}`};
+$('#lbI').referrerPolicy='no-referrer';
+shots.forEach((s,i)=>s.onclick=()=>{show(i);lb.showModal()});
+$('#lbP').onclick=()=>show(at-1);$('#lbF').onclick=()=>show(at+1);$('#lbX').onclick=()=>lb.close();
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-main'))lb.close()});
+</script>
+</body>
+</html>
